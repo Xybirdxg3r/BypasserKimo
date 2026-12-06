@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABUSE BYPASSER v4.0</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .logo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .title { font-size: 24px; font-weight: 700; }
+    .subtitle { color: #666; font-size: 13px; }
+    .status {
+      margin-left: auto;
+      background: rgba(34,197,94,0.15);
+      border: 1px solid rgba(34,197,94,0.4);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #22c55e;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 6px; height: 6px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: 0.4; } }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat {
+      background: #111;
+      border: 1px solid #1a1a1a;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-val { font-size: 32px; font-weight: 700; }
+    .stat-val.green { color: #22c55e; }
+    .stat-val.purple { color: #8b5cf6; }
+    .stat-label { color: #555; font-size: 11px; text-transform: uppercase; margin-top: 6px; }
+    
+    .section {
+      background: #111;
+      border: 1px solid #1a1a1a;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid #1a1a1a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-title { font-size: 15px; font-weight: 600; }
+    .live { display: flex; align-items: center; gap: 6px; color: #22c55e; font-size: 11px; }
+    
+    .btns { display: flex; gap: 8px; }
+    .btn {
+      background: #1a1a1a;
+      border: none;
+      color: #888;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .btn:hover { background: #222; color: #fff; }
+    
+    .logs {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .log {
+      padding: 12px 20px;
+      border-bottom: 1px solid #0d0d0d;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .log:last-child { border-bottom: none; }
+    .log-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .log.bypass .log-dot { background: #22c55e; }
+    .log.detect .log-dot { background: #f59e0b; }
+    .log.info .log-dot { background: #3b82f6; }
+    .log.error .log-dot { background: #ef4444; }
+    
+    .log-content { flex: 1; min-width: 0; }
+    .log-msg { color: #ccc; word-break: break-word; }
+    .log.bypass .log-msg { color: #22c55e; font-weight: 600; }
+    .log.detect .log-msg { color: #f59e0b; }
+    .log-url { color: #444; font-size: 10px; font-family: monospace; margin-top: 3px; word-break: break-all; }
+    .log-time { color: #333; font-size: 10px; flex-shrink: 0; }
+    
+    .empty {
+      padding: 50px 20px;
+      text-align: center;
+      color: #333;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #333;
+      font-size: 12px;
+    }
+    .footer a { color: #3b82f6; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo"><img src="icon128.png" alt="Logo"></div>
+      <div>
+        <div class="title">ABUSE BYPASSER</div>
+        <div class="subtitle">3DS Bypass Tool v4.0 by @maxiieey</div>
+      </div>
+      <div class="status"><div class="dot"></div> Active</div>
+    </div>
+    
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val" id="total">0</div>
+        <div class="stat-label">Total Logs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val green" id="bypassed">0</div>
+        <div class="stat-label">Bypassed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val purple" id="detected">0</div>
+        <div class="stat-label">Detected</div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-head">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="section-title">Live Logs</div>
+          <div class="live"><div class="dot"></div> Real-time</div>
+        </div>
+        <div class="btns">
+          <button class="btn" onclick="refresh()">Refresh</button>
+          <button class="btn" onclick="clearLogs()">Clear</button>
+          <button class="btn" onclick="exportLogs()">Export</button>
+        </div>
+      </div>
+      <div class="logs" id="logs">
+        <div class="empty">Waiting for Stripe requests...</div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <a href="https://t.me/liveapproveddrop" target="_blank">Join Telegram</a> | @onabuse
+    </div>
+  </div>
+  
+  <script>
+    let logs = [];
+    let stats = { bypassed: 0, detected: 0 };
+    
+    function refresh() {
+      chrome.runtime.sendMessage({ action: 'getLogs' }, (response) => {
+        if (response) {
+          logs = response.logs || [];
+          stats = response.stats || {};
+          render();
+        }
+      });
+    }
+    
+    function render() {
+      document.getElementById('total').textContent = logs.length;
+      document.getElementById('bypassed').textContent = stats.bypassed || 0;
+      document.getElementById('detected').textContent = stats.detected || 0;
+      
+      const container = document.getElementById('logs');
+      if (!logs.length) {
+        container.innerHTML = '<div class="empty">Waiting for Stripe requests...</div>';
+        return;
+      }
+      
+      container.innerHTML = logs.slice(-100).reverse().map(l => `
+        <div class="log ${l.type}">
+          <div class="log-dot"></div>
+          <div class="log-content">
+            <div class="log-msg">${esc(l.message)}</div>
+            ${l.url ? `<div class="log-url">${esc(l.url.substring(0,100))}</div>` : ''}
+          </div>
+          <div class="log-time">${new Date(l.timestamp).toLocaleTimeString()}</div>
+        </div>
+      `).join('');
+    }
+    
+    function esc(s) {
+      return String(s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    
+    function clearLogs() {
+      chrome.runtime.sendMessage({ action: 'clearLogs' });
+      logs = [];
+      stats = { bypassed: 0, detected: 0 };
+      render();
+    }
+    
+    function exportLogs() {
+      const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'abuse-logs.json';
+      a.click();
+    }
+    
+    // Real-time updates via storage change listener
+    chrome.storage.onChanged.addListener((changes) => {
+      if (changes.logs || changes.stats) {
+        refresh();
+      }
+    });
+    
+    // Initial load
+    refresh();
+    
+    // Backup polling for mobile
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>
